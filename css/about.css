@@ -19,7 +19,7 @@
 }
 .about-text p { margin: 0 0 18px; font-size: 19px; line-height: 1.65; }
 
-.about-facts { margin: 0; padding: 26px; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; }
+.about-facts { margin: 0 0 32px; padding: 26px; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; }
 .about-facts dt {
   margin: 22px 0 8px;
   font: 600 12px/1 var(--font-body);
@@ -31,22 +31,7 @@
 .about-facts dd:last-child { border-bottom: 0; }
 .about-facts dd span { display: block; color: var(--mute); font-size: 14px; }
 
-/* ---------- Habilidades ---------- */
-.skills {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 56px;
-  margin-top: 64px;
-}
-.skills h3 { margin-bottom: 14px; font-size: 32px; color: var(--acc); }
-
-.rows { list-style: none; margin: 0; padding: 0; }
-.rows li { padding: 14px 0; border-bottom: 1px solid var(--line); }
-.rows li:last-child { border-bottom: 0; }
-.rows strong { font-weight: 700; }
-
 /* ---------- Responsive ---------- */
 @media (max-width: 860px) {
-  .about-top, .skills { grid-template-columns: 1fr; gap: 32px; }
-  .skills { margin-top: 40px; }
+  .about-top { grid-template-columns: 1fr; gap: 32px; }
 }
