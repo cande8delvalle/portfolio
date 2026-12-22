@@ -6,132 +6,238 @@
   <title>Candela Delvalle · Portfolio</title>
   <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
   <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="js/main.js" defer></script>
 </head>
 <body>
 <div class="w">
 
   <!-- Navegación -->
   <nav>
-    <span>
-      <a href="#trabajo">Trabajo</a>
+    <span class="pill">
       <a href="#proyectos">Proyectos</a>
+      <a href="#stack">Stack</a>
       <a href="#sobre">Sobre mí</a>
     </span>
   </nav>
 
-  <!-- Presentación -->
-  <header>
-    <h1>Candela Delvalle</h1>
-    <p>Estudiante de Desarrollo de Software en Resistencia, Chaco.</p>
-    <p class="links"><a href="https://github.com/cande8delvalle" target="_blank" rel="noopener">GitHub ↗</a></p>
+  <!-- Portada: abanico de cartas (cada carta abre su caso) -->
+  <header class="hero">
+    <p class="mono-label"><span class="sq"></span> Desarrollo de software · Resistencia, Chaco</p>
+    <h1>Candela <span class="mark">Delvalle</span></h1>
+
+    <div class="fan">
+      <button type="button" class="card" data-case="caso-web" style="--bg:#f6d2d1;--fg:#1E1E1E" aria-label="Abrir caso: Web de Cuchermercados">
+        <span class="bubble">@react</span>
+        <span class="card-title">Web de Cuchermercados</span>
+        <img src="img/web.jpg" alt="Portada del sitio de Cuchermercados" width="1280" height="800" loading="lazy">
+        <span class="card-foot">Cuchermercados · Web</span>
+      </button>
+      <button type="button" class="card" data-case="caso-landing" style="--bg:#c48f93;--fg:#1E1E1E" aria-label="Abrir caso: Landing de la app Cucher">
+        <span class="bubble">@html</span>
+        <span class="card-title">Landing app Cucher</span>
+        <img src="img/landing.jpg" alt="Portada de la landing de la app Cucher" width="1280" height="800" loading="lazy">
+        <span class="card-foot">Cucher · Landing</span>
+      </button>
+      <button type="button" class="card" data-case="caso-hrms" style="--bg:#963541;--fg:#F7F5F2" aria-label="Abrir caso: Sistema de Recursos Humanos">
+        <span class="bubble">@sqlserver</span>
+        <span class="card-title">Sistema de RR. HH.</span>
+        <img src="img/hrms.jpg" alt="Pantalla de ingreso del sistema de Recursos Humanos" width="1280" height="800" loading="lazy">
+        <span class="card-foot">HRMS · Sistema interno</span>
+      </button>
+      <button type="button" class="card" data-case="caso-nails" style="--bg:#F7F5F2;--fg:#963541" aria-label="Abrir caso: Cande Nails Concept">
+        <span class="bubble">@bootstrap</span>
+        <span class="card-title">Cande Nails Concept</span>
+        <img src="img/nails.jpg" alt="Portada de Cande Nails Concept" width="1280" height="800" loading="lazy">
+        <span class="card-foot">Proyecto propio</span>
+      </button>
+      <button type="button" class="card" data-case="caso-app" style="--bg:#C65C6A;--fg:#F7F5F2" aria-label="Abrir caso: Préstamo de computadoras">
+        <span class="bubble">@android</span>
+        <span class="card-title">Préstamo de computadoras</span>
+        <img src="img/app.jpg" alt="Diseño de las pantallas de ingreso, inicio y registro de alumno" width="1280" height="800" loading="lazy">
+        <span class="card-foot">IEN · App Android</span>
+      </button>
+    </div>
+
+    <p class="intro">Estudiante de Desarrollo de Software en Resistencia, Chaco. Trabajo con bases de datos SQL Server y desarrollo web.</p>
+    <p class="links pills">
+      <a href="#proyectos">Ver proyectos ↓</a>
+      <a class="ghost" href="https://github.com/cande8delvalle" target="_blank" rel="noopener">GitHub ↗</a>
+    </p>
   </header>
 
   <main>
 
-    <!-- Trabajo -->
-    <section id="trabajo">
-      <h2>En el trabajo</h2>
-
-      <article class="with">
-        <figure><img src="img/web.jpg" alt="Portada del sitio de Cuchermercados" width="1280" height="800" loading="lazy"></figure>
-        <div>
-          <p class="kind">Trabajo · Supermercado</p>
-          <h3>Web de Cuchermercados</h3>
-          <p>Mejoras sobre el sitio principal de una cadena con sucursales en Chaco y Corrientes.</p>
-          <ul class="pts">
-            <li>Adaptación a celular: menú y sucursales en carrusel</li>
-            <li>Cucher Stream: carrusel con los últimos videos del canal</li>
-            <li>Flujo de ofertas y tarjetas de medios de pago</li>
-            <li>Botón “Probá la app” que lleva a la landing</li>
-          </ul>
-          <ul class="tags"><li>React</li><li>TSX</li><li>Git y GitHub</li></ul>
-          <p class="links"><a href="https://www.cuchermercados.com.ar/" target="_blank" rel="noopener">Ver el sitio ↗</a></p>
+    <!-- Proyectos: mazo + proyecto activo -->
+    <section id="proyectos" class="showcase">
+      <div class="info">
+        <p class="eyebrow"><span class="num">01</span> Proyectos seleccionados</p>
+        <h2>Cosas reales, <span class="mark">hechas</span> para usarse.</h2>
+        <p class="lead">Del trabajo, de mi emprendimiento y del instituto. Pasá el mouse por una carta y tocala para leer el caso.</p>
+        <div class="dots" aria-hidden="true"></div>
+        <div class="now">
+          <h3><span id="now-title"></span> <span class="kind" id="now-kind"></span></h3>
+          <p class="stack" id="now-stack"></p>
+          <p class="links pills"><a href="#" id="now-open">Ver caso ↗</a></p>
         </div>
-      </article>
-
-      <article class="with">
-        <figure><img src="img/landing.jpg" alt="Portada de la landing de la app Cucher" width="1280" height="800" loading="lazy"></figure>
-        <div>
-          <p class="kind">Trabajo · En equipo</p>
-          <h3>Landing de la app Cucher</h3>
-          <p>Página de acceso anticipado para sumar personas que prueben la app antes del lanzamiento.</p>
-          <ul class="pts">
-            <li>Presentación de los beneficios y pantallas de la app</li>
-            <li>Formulario de inscripción para testers</li>
-            <li>Preguntas frecuentes</li>
-          </ul>
-          <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
-          <p class="links"><a href="https://www.cuchermercados.com.ar/app-cucher/index.html" target="_blank" rel="noopener">Ver la landing ↗</a></p>
-        </div>
-      </article>
-
-      <article class="with">
-        <figure><img src="img/hrms.jpg" alt="Pantalla de ingreso del sistema de Recursos Humanos" width="1280" height="800" loading="lazy"></figure>
-        <div>
-          <p class="kind">Trabajo · Sistema interno</p>
-          <h3>Sistema de Recursos Humanos</h3>
-          <p>Aplicación web para gestionar horarios y personal de un supermercado.</p>
-          <ul class="pts">
-            <li>Cronogramas y comparación con las fichadas reales</li>
-            <li>Roles y permisos según el puesto</li>
-            <li>Portal del empleado</li>
-            <li>Despliegue a producción e integración con el sistema Tango</li>
-          </ul>
-          <ul class="tags"><li>SQL Server</li><li>Bitbucket Pipelines</li><li>Jira</li></ul>
-        </div>
-      </article>
+      </div>
+      <div class="deck"></div>
     </section>
 
-    <!-- Proyectos propios y académicos -->
-    <section id="proyectos">
-      <h2>Proyectos propios y académicos</h2>
-
-      <article class="with">
-        <figure><img src="img/nails.jpg" alt="Portada de Cande Nails Concept" width="1280" height="800" loading="lazy"></figure>
-        <div>
-          <p class="kind">Proyecto propio</p>
-          <h3>Cande Nails Concept</h3>
-          <p>Sitio para mi emprendimiento de uñas, con identidad y paleta propias.</p>
-          <ul class="pts">
-            <li>Servicios, galería de trabajos y contacto</li>
-            <li>Preguntas frecuentes y acceso directo a WhatsApp</li>
-            <li>Diseño adaptable a celular</li>
-          </ul>
-          <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Bootstrap</li><li>GitHub Pages</li></ul>
-          <p class="links">
-            <a href="https://cande8delvalle.github.io/cande-nails-web/" target="_blank" rel="noopener">Ver el sitio ↗</a>          </p>
-        </div>
-      </article>
-
-      <article class="with">
-        <figure><img src="img/app.jpg" alt="Diseño de las pantallas de ingreso, inicio y registro de alumno" width="1280" height="800" loading="lazy"></figure>
-        <div>
-          <p class="kind">Proyecto académico · IEN</p>
-          <h3>Préstamo de computadoras</h3>
-          <p>App Android para registrar préstamos y devoluciones de computadoras del instituto.</p>
-          <ul class="pts">
-            <li>Devolución escaneando el QR de la computadora</li>
-            <li>Roles de administrador y personal administrativo</li>
-            <li>Historial y resumen del día</li>
-            <li>Migración de base local a la nube</li>
-          </ul>
-          <ul class="tags"><li>Android</li><li>Jetpack Compose</li><li>MVVM</li><li>Supabase</li></ul>
-          <p class="links">
-            <a href="https://www.figma.com/design/3e8YdVCpVFpPsY8wo7i0l9/APP-ANDROID?node-id=0-1" target="_blank" rel="noopener">Diseño en Figma ↗</a>
-          </p>
-        </div>
-      </article>
+    <!-- Stack -->
+    <section id="stack" class="stack-board">
+      <div class="stack-center">
+        <p class="eyebrow"><span class="num">02</span> Herramientas</p>
+        <h2>Mi stack, <span class="mark">en uso</span>.</h2>
+        <p class="lead">Las que uso en el trabajo y en mis proyectos.</p>
+      </div>
+      <ul class="chips">
+        <li class="chip c1" style="--x:12%;--y:64%;--r:-6deg">React</li>
+        <li class="chip" style="--x:24%;--y:14%;--r:3deg">TSX</li>
+        <li class="chip c4" style="--x:63%;--y:12%;--r:-3deg">JavaScript</li>
+        <li class="chip" style="--x:9%;--y:30%;--r:4deg">HTML</li>
+        <li class="chip" style="--x:82%;--y:18%;--r:-4deg">CSS</li>
+        <li class="chip c3" style="--x:88%;--y:40%;--r:3deg">Bootstrap</li>
+        <li class="chip" style="--x:76%;--y:90%;--r:-3deg">Git y GitHub</li>
+        <li class="chip" style="--x:30%;--y:91%;--r:2deg">GitHub Pages</li>
+        <li class="chip c2" style="--x:12%;--y:84%;--r:-2deg">SQL Server</li>
+        <li class="chip" style="--x:53%;--y:91%;--r:3deg">Bitbucket Pipelines</li>
+        <li class="chip" style="--x:90%;--y:72%;--r:5deg">Jira</li>
+        <li class="chip" style="--x:6%;--y:48%;--r:-3deg">Android</li>
+        <li class="chip c1" style="--x:28%;--y:29%;--r:3deg">Jetpack Compose</li>
+        <li class="chip" style="--x:44%;--y:7%;--r:-2deg">MVVM</li>
+        <li class="chip c3" style="--x:82%;--y:58%;--r:-4deg">Supabase</li>
+        <li class="chip" style="--x:93%;--y:90%;--r:3deg">Figma</li>
+        <li class="chip c2" style="--x:54%;--y:23%;--r:3deg">Kotlin</li>
+        <li class="chip c1" style="--x:74%;--y:28%;--r:-3deg">Python</li>
+        <li class="chip" style="--x:20%;--y:74%;--r:4deg">MongoDB</li>
+        <li class="chip" style="--x:68%;--y:76%;--r:-2deg">Visual Studio Code</li>
+        <li class="chip c4" style="--x:38%;--y:76%;--r:3deg">Android Studio</li>
+        <li class="chip" style="--x:9%;--y:10%;--r:-4deg">Trello</li>
+        <li class="chip c3" style="--x:93%;--y:6%;--r:4deg">Scrum</li>
+        <li class="chip" style="--x:18%;--y:47%;--r:-3deg">Kanban</li>
+      </ul>
     </section>
 
+    <!-- Casos (se muestran a pantalla completa al tocar una carta) -->
+    <section class="cases" aria-label="Detalle de los proyectos">
+
+      <article class="case" id="caso-web" data-title="Web de Cuchermercados" data-kind="Trabajo · Supermercado" data-stack="React / TSX / Git y GitHub">
+        <p class="mono-label"><span class="sq"></span> Trabajo · Supermercado</p>
+        <div class="case-head">
+          <div>
+            <h2>Web de Cuchermercados</h2>
+            <p class="case-lead">Mejoras sobre el sitio principal de una cadena con sucursales en Chaco y Corrientes.</p>
+            <ul class="tags"><li>React</li><li>TSX</li><li>Git y GitHub</li></ul>
+          </div>
+          <div class="case-visual"></div>
+        </div>
+        <ol class="points">
+          <li>Adaptación a celular: menú y sucursales en carrusel</li>
+          <li>Cucher Stream: carrusel con los últimos videos del canal</li>
+          <li>Flujo de ofertas y tarjetas de medios de pago</li>
+          <li>Botón “Probá la app” que lleva a la landing</li>
+        </ol>
+        <p class="links pills"><a href="https://www.cuchermercados.com.ar/" target="_blank" rel="noopener">Ver el sitio ↗</a></p>
+      </article>
+
+      <article class="case" id="caso-landing" data-title="Landing de la app Cucher" data-kind="Trabajo · En equipo" data-stack="HTML / CSS / JavaScript">
+        <p class="mono-label"><span class="sq"></span> Trabajo · En equipo</p>
+        <div class="case-head">
+          <div>
+            <h2>Landing de la app Cucher</h2>
+            <p class="case-lead">Página de acceso anticipado para sumar personas que prueben la app antes del lanzamiento.</p>
+            <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li></ul>
+          </div>
+          <div class="case-visual"></div>
+        </div>
+        <ol class="points">
+          <li>Presentación de los beneficios y pantallas de la app</li>
+          <li>Formulario de inscripción para testers</li>
+          <li>Preguntas frecuentes</li>
+        </ol>
+        <p class="links pills"><a href="https://www.cuchermercados.com.ar/app-cucher/index.html" target="_blank" rel="noopener">Ver la landing ↗</a></p>
+      </article>
+
+      <article class="case" id="caso-hrms" data-title="Sistema de Recursos Humanos" data-kind="Trabajo · Sistema interno" data-stack="SQL Server / Bitbucket Pipelines / Jira">
+        <p class="mono-label"><span class="sq"></span> Trabajo · Sistema interno</p>
+        <div class="case-head">
+          <div>
+            <h2>Sistema de Recursos Humanos</h2>
+            <p class="case-lead">Aplicación web para gestionar horarios y personal de un supermercado.</p>
+            <ul class="tags"><li>SQL Server</li><li>Bitbucket Pipelines</li><li>Jira</li></ul>
+          </div>
+          <div class="case-visual"></div>
+        </div>
+        <ol class="points">
+          <li>Cronogramas y comparación con las fichadas reales</li>
+          <li>Roles y permisos según el puesto</li>
+          <li>Portal del empleado</li>
+          <li>Despliegue a producción e integración con el sistema Tango</li>
+        </ol>
+      </article>
+
+      <article class="case" id="caso-nails" data-title="Cande Nails Concept" data-kind="Proyecto propio" data-stack="HTML / CSS / JavaScript / Bootstrap / GitHub Pages">
+        <p class="mono-label"><span class="sq"></span> Proyecto propio</p>
+        <div class="case-head">
+          <div>
+            <h2>Cande Nails Concept</h2>
+            <p class="case-lead">Sitio para mi emprendimiento de uñas, con identidad y paleta propias.</p>
+            <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Bootstrap</li><li>GitHub Pages</li></ul>
+          </div>
+          <div class="case-visual"></div>
+        </div>
+        <ol class="points">
+          <li>Servicios, galería de trabajos y contacto</li>
+          <li>Preguntas frecuentes y acceso directo a WhatsApp</li>
+          <li>Diseño adaptable a celular</li>
+        </ol>
+        <p class="links pills"><a href="https://cande8delvalle.github.io/cande-nails-web/" target="_blank" rel="noopener">Ver el sitio ↗</a></p>
+      </article>
+
+      <article class="case" id="caso-app" data-title="Préstamo de computadoras" data-kind="Proyecto académico · IEN" data-stack="Android / Jetpack Compose / MVVM / Supabase">
+        <p class="mono-label"><span class="sq"></span> Proyecto académico · IEN</p>
+        <div class="case-head">
+          <div>
+            <h2>Préstamo de computadoras</h2>
+            <p class="case-lead">App Android para registrar préstamos y devoluciones de computadoras del instituto.</p>
+            <ul class="tags"><li>Android</li><li>Jetpack Compose</li><li>MVVM</li><li>Supabase</li></ul>
+          </div>
+          <div class="case-visual"></div>
+        </div>
+        <ol class="points">
+          <li>Devolución escaneando el QR de la computadora</li>
+          <li>Roles de administrador y personal administrativo</li>
+          <li>Historial y resumen del día</li>
+          <li>Migración de base local a la nube</li>
+        </ol>
+        <p class="links pills"><a href="https://www.figma.com/design/3e8YdVCpVFpPsY8wo7i0l9/APP-ANDROID?node-id=0-1" target="_blank" rel="noopener">Diseño en Figma ↗</a></p>
+      </article>
+
+    </section>
   </main>
 
   <!-- Sobre mí -->
   <footer id="sobre">
     <h2>Sobre mí</h2>
     <p>Estudio Desarrollo de Software en el Instituto Económico Nacional (IEN) y trabajo en un supermercado mayorista, con bases de datos SQL Server y desarrollo web. Busco seguir creciendo en el sector IT.</p>
-    <p class="links"><a href="https://github.com/cande8delvalle" target="_blank" rel="noopener">github.com/cande8delvalle</a></p>
+    <p class="links pills"><a href="https://github.com/cande8delvalle" target="_blank" rel="noopener">github.com/cande8delvalle ↗</a></p>
   </footer>
 
 </div>
+
+<!-- Vista de caso a pantalla completa -->
+<div class="viewer" id="viewer" aria-hidden="true" role="dialog" aria-label="Detalle del proyecto">
+  <div class="viewer-bar">
+    <span class="viewer-count" id="v-count"></span>
+    <span class="viewer-btns">
+      <button type="button" id="v-prev" aria-label="Caso anterior">←</button>
+      <button type="button" id="v-next" aria-label="Caso siguiente">→</button>
+      <button type="button" id="v-close" class="solid" aria-label="Cerrar">✕</button>
+    </span>
+  </div>
+  <div class="viewer-body w" id="v-body"></div>
+</div>
+
 </body>
 </html>
