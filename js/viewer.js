@@ -18,7 +18,7 @@ function show(index, fromCard) {
   body.innerHTML = cases[index].innerHTML;
 
   const visual = $('.case-visual', body);
-  visual.setAttribute('style', card.getAttribute('style'));
+  copyColors(card, visual);
   placeCard(card, visual, fromCard);
 
   counter.textContent = `Proyecto ${index + 1} / ${cases.length}`;
@@ -46,7 +46,7 @@ function hide() {
 // Flip la anima desde su posición en la página hasta el recuadro.
 function placeCard(card, visual, animate) {
   const face = $('.face', card).cloneNode(true);
-  face.setAttribute('style', card.getAttribute('style'));
+  copyColors(card, face);
 
   const canFlip = animate && hasFlip && motionOK();
   if (!canFlip) {
@@ -118,4 +118,9 @@ export function initViewer() {
   route();
 
   return { open };
+}
+
+// Copia solo los colores de la carta (no su posición ni rotación, que mueve GSAP).
+function copyColors(card, target) {
+  ['--c-bg', '--c-fg'].forEach((name) => target.style.setProperty(name, card.style.getPropertyValue(name)));
 }

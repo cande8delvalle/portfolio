@@ -22,13 +22,13 @@
 .stage-cards {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  align-items: stretch;
   gap: 20px;
 }
 
 /* ---------- Carta ---------- */
 .card {
   position: relative;
-  height: 340px;
   padding: 0; border: 0; background: none;
   font: inherit; text-align: left;
   cursor: pointer;
@@ -51,8 +51,8 @@
 .card:focus-visible .face { transform: translateY(-16px); box-shadow: 0 24px 40px rgba(37, 28, 34, .3); }
 .card:focus-visible .face { outline: 3px solid var(--acc); outline-offset: 3px; }
 
-.card-title { font: 400 25px/1 var(--font-display); letter-spacing: -.01em; }
-.face img { flex: 1; min-height: 0; object-fit: cover; object-position: top left; border: 0; border-radius: 12px; }
+.card-title { min-height: 2em; font: 400 25px/1 var(--font-display); letter-spacing: -.01em; }
+.face img { flex: none; width: 100%; height: auto; object-fit: contain; border: 0; border-radius: 12px; }
 .card-foot { font: 600 10px/1 var(--font-body); letter-spacing: .1em; text-transform: uppercase; opacity: .75; }
 
 /* ---------- Panel "carta actual" y puntitos ---------- */
@@ -79,21 +79,8 @@
 .is-anim .stage-info .dots { display: flex; }
 
 .is-anim .stage-cards { position: absolute; inset: 0; display: block; }
-.is-anim .card { position: absolute; left: 50%; top: 0; width: 210px; height: 290px; }
+.is-anim .card { position: absolute; left: 50%; top: 0; width: 230px; }
 
-/* ---------- Círculo "ver" que sigue al mouse ---------- */
-.cursor {
-  position: fixed; left: 0; top: 0; z-index: 70;
-  display: none; align-items: center; justify-content: center;
-  width: 84px; height: 84px; margin: -42px 0 0 -42px;
-  border-radius: 50%;
-  background: var(--wine); color: var(--cream);
-  font: 700 15px/1 var(--font-body);
-  pointer-events: none;
-}
-.has-cursor .cursor { display: flex; }
-.has-cursor .card { cursor: none; }
-.viewer.open ~ .cursor { opacity: 0; }
 
 /* ---------- Celular ---------- */
 @media (max-width: 700px) {
