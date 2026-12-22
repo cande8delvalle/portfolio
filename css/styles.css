@@ -1,0 +1,99 @@
+/* ===== Variables y tema ===== */
+:root {
+  --bg: #fbf8f6;
+  --card: #fff;
+  --ink: #251c22;
+  --mute: #6d5f67;
+  --acc: #8d2f52;
+  --line: #eaded9;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #181316;
+    --card: #221b1f;
+    --ink: #f2eaee;
+    --mute: #b5a6ad;
+    --acc: #f09ab8;
+    --line: #3a2e34;
+  }
+}
+
+/* ===== Base ===== */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.6 system-ui, sans-serif;
+}
+
+a { color: var(--acc); }
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+
+h1, h2, h3 {
+  font-family: Georgia, serif;
+  line-height: 1.15;
+  margin: 0 0 12px;
+}
+h1 { font-size: clamp(42px, 8vw, 76px); letter-spacing: -.02em; }
+h2 { font-size: 32px; margin: 56px 0 24px; }
+h3 { font-size: 25px; }
+
+/* ===== Layout ===== */
+.w { max-width: 1040px; margin: auto; padding: 0 22px; }
+
+/* ===== Navegación ===== */
+nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-top: 22px;
+  font-size: 15px;
+}
+nav a { margin-left: 18px; text-decoration: none; }
+
+/* ===== Cabecera ===== */
+header { padding: 72px 0 56px; border-bottom: 1px solid var(--line); }
+header p { max-width: 620px; color: var(--mute); font-size: 19px; }
+
+/* ===== Tarjetas de proyecto ===== */
+article {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+article.with { display: grid; grid-template-columns: 1.1fr 1fr; }
+article > div { padding: 26px; }
+figure { margin: 0; padding: 22px 0 22px 22px; align-self: center; }
+
+.kind { margin: 0 0 4px; font-size: 14px; color: var(--acc); font-weight: 600; }
+.pts { padding-left: 18px; }
+
+.tags { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.tags li { border: 1px solid var(--line); border-radius: 99px; padding: 2px 12px; font-size: 13px; }
+
+.links a { margin-right: 18px; font-weight: 600; }
+
+/* ===== Pie ===== */
+footer { margin-top: 56px; padding: 32px 0 56px; border-top: 1px solid var(--line); }
+footer h2 { margin-top: 0; }
+
+/* ===== Responsive ===== */
+@media (max-width: 760px) {
+  article.with { grid-template-columns: 1fr; }
+  figure { padding: 14px 14px 0; }
+  header { padding: 44px 0 36px; }
+}
