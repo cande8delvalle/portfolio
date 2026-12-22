@@ -1,0 +1,91 @@
+// Escena de la portada: con el scroll, las cartas pasan de abanico a mazo y
+// de mazo a escalera a la derecha (ida y vuelta). Solo en escritorio y sin
+// "reducir movimiento"; en el resto queda la columna de cartas del CSS base.
+
+import { $, stage, cards, hasScrollTrigger, prefersReducedMotion } from './dom.js';
+
+const DESKTOP = '(min-width: 900px) and (min-height: 680px) and (prefers-reduced-motion: no-preference)';
+const STAIR_ROTATIONS = [-3, 2, -2, 3, -2];
+
+let sceneTrigger = null;   // ScrollTrigger activo (null si no hay escena animada)
+
+export function initScene() {
+  if (hasScrollTrigger) {
+    gsap.matchMedia().add(DESKTOP, buildScene);
+  }
+  return { goToProjects };
+}
+
+// Lleva el scroll al final de la escena (cartas en escalera + panel de proyectos).
+// Devuelve false si no hay escena animada: ahí el enlace #proyectos funciona normal.
+function goToProjects(behavior) {
+  if (!sceneTrigger) return false;
+  history.replaceState(null, '', '#proyectos');
+  window.scrollTo({ top: sceneTrigger.end, behavior: behavior || (prefersReducedMotion() ? 'auto' : 'smooth') });
+  return true;
+}
+
+function buildScene() {
+  stage.classList.add('is-anim');
+
+  const heroText = $('.hero-text', stage);
+  const info = $('.stage-info', stage);
+  const width = () => stage.clientWidth;
+  const height = () => stage.clientHeight;
+
+  // Posiciones de las cartas (relativas al centro horizontal de la escena)
+  const fan = (i) => ({
+    x: (i - 2) * Math.min(150, width() * 0.14),
+    y: height() * 0.7 + Math.abs(i - 2) * 14,
+    rotation: (i - 2) * 7,
+  });
+  const pile = (i) => ({ x: (i - 2) * 3, y: height() * 0.62 - i * 2, rotation: (i - 2) * 1.2 });
+  const stairs = (i) => ({
+    x: width() * 0.26 + (i - 2) * Math.min(66, width() * 0.066),
+    y: height() * 0.5 + (i - 2) * 34,
+    rotation: STAIR_ROTATIONS[i],
+  });
+  const at = (pose, prop) => (i) => pose(i)[prop];
+  const poseVars = (pose) => ({ x: at(pose, 'x'), y: at(pose, 'y'), rotation: at(pose, 'rotation') });
+
+  gsap.set(cards, { xPercent: -50, yPercent: -50 });
+  gsap.set(info, { yPercent: -50, autoAlpha: 0 });
+
+  const timeline = gsap.timeline({
+    defaults: { ease: 'none' },
+    scrollTrigger: {
+      trigger: stage,
+      start: 'top top',
+      end: () => '+=' + Math.round(window.innerHeight * 2.8),
+      pin: true,
+      scrub: 0.7,
+      anticipatePin: 1,
+      invalidateOnRefresh: true,
+    },
+  });
+
+  timeline
+    // 1) el abanico se junta en un mazo
+    .fromTo(cards, poseVars(fan), { ...poseVars(pile), duration: 1, ease: 'power2.inOut' }, 0)
+    // 2) el título se va
+    .to(heroText, { autoAlpha: 0, y: -80, filter: 'blur(12px)', duration: 0.8 }, 0.7)
+    // 3) el mazo baja y se abre en escalera a la derecha
+    .fromTo(cards, poseVars(pile), { ...poseVars(stairs), duration: 1.4, ease: 'power2.inOut', immediateRender: false }, 1.1)
+    // 4) aparece el panel de proyectos a la izquierda
+    .fromTo(info,
+      { autoAlpha: 0, x: -40, filter: 'blur(12px)' },
+      { autoAlpha: 1, x: 0, filter: 'blur(0px)', duration: 0.9, immediateRender: false }, 1.8);
+
+  sceneTrigger = timeline.scrollTrigger;
+
+  // Enlace directo a #proyectos: esperar a que el layout esté listo
+  if (location.hash === '#proyectos') {
+    requestAnimationFrame(() => goToProjects('auto'));
+  }
+
+  // Al salir del modo escritorio se deshace todo
+  return () => {
+    stage.classList.remove('is-anim');
+    sceneTrigger = null;
+  };
+}

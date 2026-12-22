@@ -1,0 +1,29 @@
+/* ==========================================================
+   BOTONES: pastillas de enlace
+   ========================================================== */
+
+.links { margin: 20px 0 0; }
+
+.pills a {
+  display: inline-block;
+  margin: 0 10px 8px 0;
+  padding: 12px 22px;
+  background: var(--wine);
+  color: var(--cream);
+  border-radius: 99px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform .2s;
+}
+.pills a:hover { transform: translateY(-2px); }
+
+.pills a.ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  padding: 11px 21px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pills a { transition: none; }
+}

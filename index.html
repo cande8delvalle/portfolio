@@ -5,90 +5,117 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Candela Delvalle · Portfolio</title>
   <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
-  <link rel="stylesheet" href="css/styles.css">
-  <script>document.documentElement.classList.add('js')</script>
-  <script src="js/main.js" defer></script>
+
+  <!-- Tipografía de títulos (si no carga, se usa Georgia) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap">
+
+  <!-- Estilos, en orden: base → componentes → secciones -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/buttons.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/stage.css">
+  <link rel="stylesheet" href="css/stack.css">
+  <link rel="stylesheet" href="css/viewer.css">
+  <link rel="stylesheet" href="css/footer.css">
+
+  <!-- Marca de que hay JavaScript; "reveal-ready" oculta los títulos hasta animarlos -->
+  <script>
+    document.documentElement.classList.add('js');
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('reveal-ready');
+    }
+  </script>
+
+  <!-- GSAP desde CDN (si no carga, el sitio se ve igual, sin animaciones) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Flip.min.js"></script>
+  <script type="module" src="js/main.js"></script>
 </head>
 <body>
-<div class="w">
 
-  <!-- Navegación -->
-  <nav>
-    <span class="pill">
-      <a href="#proyectos">Proyectos</a>
-      <a href="#stack">Stack</a>
-      <a href="#sobre">Sobre mí</a>
-    </span>
-  </nav>
+<!-- ============ NAVEGACIÓN ============ -->
+<nav>
+  <span class="pill">
+    <a href="#proyectos">Proyectos</a>
+    <a href="#stack">Stack</a>
+    <a href="#sobre">Sobre mí</a>
+  </span>
+</nav>
 
-  <!-- Portada: abanico de cartas (cada carta abre su caso) -->
-  <header class="hero">
-    <p class="mono-label"><span class="sq"></span> Desarrollo de software · Resistencia, Chaco</p>
-    <h1>Candela <span class="mark">Delvalle</span></h1>
-
-    <div class="fan">
-      <button type="button" class="card" data-case="caso-web" style="--bg:#f6d2d1;--fg:#1E1E1E" aria-label="Abrir caso: Web de Cuchermercados">
-        <span class="bubble">@react</span>
-        <span class="card-title">Web de Cuchermercados</span>
-        <img src="img/web.jpg" alt="Portada del sitio de Cuchermercados" width="1280" height="800" loading="lazy">
-        <span class="card-foot">Cuchermercados · Web</span>
-      </button>
-      <button type="button" class="card" data-case="caso-landing" style="--bg:#c48f93;--fg:#1E1E1E" aria-label="Abrir caso: Landing de la app Cucher">
-        <span class="bubble">@html</span>
-        <span class="card-title">Landing app Cucher</span>
-        <img src="img/landing.jpg" alt="Portada de la landing de la app Cucher" width="1280" height="800" loading="lazy">
-        <span class="card-foot">Cucher · Landing</span>
-      </button>
-      <button type="button" class="card" data-case="caso-hrms" style="--bg:#963541;--fg:#F7F5F2" aria-label="Abrir caso: Sistema de Recursos Humanos">
-        <span class="bubble">@sqlserver</span>
-        <span class="card-title">Sistema de RR. HH.</span>
-        <img src="img/hrms.jpg" alt="Pantalla de ingreso del sistema de Recursos Humanos" width="1280" height="800" loading="lazy">
-        <span class="card-foot">HRMS · Sistema interno</span>
-      </button>
-      <button type="button" class="card" data-case="caso-nails" style="--bg:#F7F5F2;--fg:#963541" aria-label="Abrir caso: Cande Nails Concept">
-        <span class="bubble">@bootstrap</span>
-        <span class="card-title">Cande Nails Concept</span>
-        <img src="img/nails.jpg" alt="Portada de Cande Nails Concept" width="1280" height="800" loading="lazy">
-        <span class="card-foot">Proyecto propio</span>
-      </button>
-      <button type="button" class="card" data-case="caso-app" style="--bg:#C65C6A;--fg:#F7F5F2" aria-label="Abrir caso: Préstamo de computadoras">
-        <span class="bubble">@android</span>
-        <span class="card-title">Préstamo de computadoras</span>
-        <img src="img/app.jpg" alt="Diseño de las pantallas de ingreso, inicio y registro de alumno" width="1280" height="800" loading="lazy">
-        <span class="card-foot">IEN · App Android</span>
-      </button>
-    </div>
-
-    <p class="intro">Estudiante de Desarrollo de Software en Resistencia, Chaco. Trabajo con bases de datos SQL Server y desarrollo web.</p>
-    <p class="links pills">
-      <a href="#proyectos">Ver proyectos ↓</a>
-      <a class="ghost" href="https://github.com/cande8delvalle" target="_blank" rel="noopener">GitHub ↗</a>
-    </p>
-  </header>
-
+<div class="page w">
   <main>
 
-    <!-- Proyectos: mazo + proyecto activo -->
-    <section id="proyectos" class="showcase">
-      <div class="info">
-        <p class="eyebrow"><span class="num">01</span> Proyectos seleccionados</p>
-        <h2>Cosas reales, <span class="mark">hechas</span> para usarse.</h2>
-        <p class="lead">Del trabajo, de mi emprendimiento y del instituto. Pasá el mouse por una carta y tocala para leer el caso.</p>
-        <div class="dots" aria-hidden="true"></div>
-        <div class="now">
-          <h3><span id="now-title"></span> <span class="kind" id="now-kind"></span></h3>
-          <p class="stack" id="now-stack"></p>
-          <p class="links pills"><a href="#" id="now-open">Ver caso ↗</a></p>
-        </div>
+    <!-- ============ PORTADA + PROYECTOS (escena con las 5 cartas) ============ -->
+    <section class="stage" id="inicio">
+
+      <div class="hero-text">
+        <p class="eyebrow">Desarrollo de software · Resistencia, Chaco</p>
+        <h1 data-reveal>Candela <span class="mark">Delvalle</span></h1>
+        <p class="intro">Estudiante de Desarrollo de Software en Resistencia, Chaco. Trabajo con bases de datos SQL Server y desarrollo web.</p>
+        <p class="links pills">
+          <a href="#proyectos">Ver proyectos ↓</a>
+          <a class="ghost" href="https://github.com/cande8delvalle" target="_blank" rel="noopener">GitHub ↗</a>
+        </p>
       </div>
-      <div class="deck"></div>
+
+      <div class="stage-info" id="proyectos">
+        <p class="eyebrow">Proyectos</p>
+        <h2>Proyectos</h2>
+        <p class="lead">Trabajo, proyectos propios y académicos. Pasá el mouse por una carta y hacé clic para ver el detalle.</p>
+        <div class="now" aria-live="polite">
+          <h3 id="now-title"></h3>
+          <p class="stack-line" id="now-stack"></p>
+        </div>
+        <div class="dots" aria-hidden="true"></div>
+      </div>
+
+      <div class="stage-cards">
+        <button type="button" class="card" style="--c-bg:#f6d2d1;--c-fg:#1E1E1E;--z:1" aria-label="Ver detalle: Web de Cuchermercados">
+          <span class="face">
+            <span class="card-title">Web de Cuchermercados</span>
+            <img src="img/web.jpg" alt="Portada del sitio de Cuchermercados" width="1280" height="800">
+            <span class="card-foot">Cuchermercados · Web</span>
+          </span>
+        </button>
+        <button type="button" class="card" style="--c-bg:#c48f93;--c-fg:#1E1E1E;--z:2" aria-label="Ver detalle: Landing de la app Cucher">
+          <span class="face">
+            <span class="card-title">Landing app Cucher</span>
+            <img src="img/landing.jpg" alt="Portada de la landing de la app Cucher" width="1280" height="800">
+            <span class="card-foot">Cucher · Landing</span>
+          </span>
+        </button>
+        <button type="button" class="card" style="--c-bg:#963541;--c-fg:#F7F5F2;--z:3" aria-label="Ver detalle: Sistema de Recursos Humanos">
+          <span class="face">
+            <span class="card-title">Sistema de RR. HH.</span>
+            <img src="img/hrms.jpg" alt="Pantalla de ingreso del sistema de Recursos Humanos" width="1280" height="800">
+            <span class="card-foot">Sistema interno</span>
+          </span>
+        </button>
+        <button type="button" class="card" style="--c-bg:#F7F5F2;--c-fg:#963541;--z:4" aria-label="Ver detalle: Cande Nails Concept">
+          <span class="face">
+            <span class="card-title">Cande Nails Concept</span>
+            <img src="img/nails.jpg" alt="Portada de Cande Nails Concept" width="1280" height="800">
+            <span class="card-foot">Proyecto propio</span>
+          </span>
+        </button>
+        <button type="button" class="card" style="--c-bg:#C65C6A;--c-fg:#F7F5F2;--z:5" aria-label="Ver detalle: Préstamo de computadoras">
+          <span class="face">
+            <span class="card-title">Préstamo de computadoras</span>
+            <img src="img/app.jpg" alt="Diseño de las pantallas de ingreso, inicio y registro de alumno" width="1280" height="800">
+            <span class="card-foot">IEN · App Android</span>
+          </span>
+        </button>
+      </div>
     </section>
 
-    <!-- Stack -->
+    <!-- ============ STACK ============ -->
     <section id="stack" class="stack-board">
       <div class="stack-center">
-        <p class="eyebrow"><span class="num">02</span> Herramientas</p>
-        <h2>Mi stack, <span class="mark">en uso</span>.</h2>
+        <p class="eyebrow">Herramientas</p>
+        <h2 data-reveal>Mi stack, <span class="mark">en uso</span>.</h2>
         <p class="lead">Las que uso en el trabajo y en mis proyectos.</p>
       </div>
       <ul class="chips">
@@ -119,11 +146,11 @@
       </ul>
     </section>
 
-    <!-- Casos (se muestran a pantalla completa al tocar una carta) -->
+    <!-- ============ CASOS: uno por carta, en el mismo orden (se abren a pantalla completa) ============ -->
     <section class="cases" aria-label="Detalle de los proyectos">
 
-      <article class="case" id="caso-web" data-title="Web de Cuchermercados" data-kind="Trabajo · Supermercado" data-stack="React / TSX / Git y GitHub">
-        <p class="mono-label"><span class="sq"></span> Trabajo · Supermercado</p>
+      <article class="case" id="caso-web" data-title="Web de Cuchermercados" data-stack="React / TSX / Git y GitHub">
+        <p class="eyebrow">Trabajo · Supermercado</p>
         <div class="case-head">
           <div>
             <h2>Web de Cuchermercados</h2>
@@ -141,8 +168,8 @@
         <p class="links pills"><a href="https://www.cuchermercados.com.ar/" target="_blank" rel="noopener">Ver el sitio ↗</a></p>
       </article>
 
-      <article class="case" id="caso-landing" data-title="Landing de la app Cucher" data-kind="Trabajo · En equipo" data-stack="HTML / CSS / JavaScript">
-        <p class="mono-label"><span class="sq"></span> Trabajo · En equipo</p>
+      <article class="case" id="caso-landing" data-title="Landing de la app Cucher" data-stack="HTML / CSS / JavaScript">
+        <p class="eyebrow">Trabajo · En equipo</p>
         <div class="case-head">
           <div>
             <h2>Landing de la app Cucher</h2>
@@ -159,8 +186,8 @@
         <p class="links pills"><a href="https://www.cuchermercados.com.ar/app-cucher/index.html" target="_blank" rel="noopener">Ver la landing ↗</a></p>
       </article>
 
-      <article class="case" id="caso-hrms" data-title="Sistema de Recursos Humanos" data-kind="Trabajo · Sistema interno" data-stack="SQL Server / Bitbucket Pipelines / Jira">
-        <p class="mono-label"><span class="sq"></span> Trabajo · Sistema interno</p>
+      <article class="case" id="caso-hrms" data-title="Sistema de Recursos Humanos" data-stack="SQL Server / Bitbucket Pipelines / Jira">
+        <p class="eyebrow">Trabajo · Sistema interno</p>
         <div class="case-head">
           <div>
             <h2>Sistema de Recursos Humanos</h2>
@@ -177,8 +204,8 @@
         </ol>
       </article>
 
-      <article class="case" id="caso-nails" data-title="Cande Nails Concept" data-kind="Proyecto propio" data-stack="HTML / CSS / JavaScript / Bootstrap / GitHub Pages">
-        <p class="mono-label"><span class="sq"></span> Proyecto propio</p>
+      <article class="case" id="caso-nails" data-title="Cande Nails Concept" data-stack="HTML / CSS / JavaScript / Bootstrap / GitHub Pages">
+        <p class="eyebrow">Proyecto propio</p>
         <div class="case-head">
           <div>
             <h2>Cande Nails Concept</h2>
@@ -195,8 +222,8 @@
         <p class="links pills"><a href="https://cande8delvalle.github.io/cande-nails-web/" target="_blank" rel="noopener">Ver el sitio ↗</a></p>
       </article>
 
-      <article class="case" id="caso-app" data-title="Préstamo de computadoras" data-kind="Proyecto académico · IEN" data-stack="Android / Jetpack Compose / MVVM / Supabase">
-        <p class="mono-label"><span class="sq"></span> Proyecto académico · IEN</p>
+      <article class="case" id="caso-app" data-title="Préstamo de computadoras" data-stack="Android / Jetpack Compose / MVVM / Supabase">
+        <p class="eyebrow">Proyecto académico · IEN</p>
         <div class="case-head">
           <div>
             <h2>Préstamo de computadoras</h2>
@@ -217,27 +244,29 @@
     </section>
   </main>
 
-  <!-- Sobre mí -->
+  <!-- ============ SOBRE MÍ ============ -->
   <footer id="sobre">
-    <h2>Sobre mí</h2>
+    <h2 data-reveal>Sobre mí</h2>
     <p>Estudio Desarrollo de Software en el Instituto Económico Nacional (IEN) y trabajo en un supermercado mayorista, con bases de datos SQL Server y desarrollo web. Busco seguir creciendo en el sector IT.</p>
     <p class="links pills"><a href="https://github.com/cande8delvalle" target="_blank" rel="noopener">github.com/cande8delvalle ↗</a></p>
   </footer>
-
 </div>
 
-<!-- Vista de caso a pantalla completa -->
-<div class="viewer" id="viewer" aria-hidden="true" role="dialog" aria-label="Detalle del proyecto">
+<!-- ============ VISTA DE CASO A PANTALLA COMPLETA ============ -->
+<div class="viewer" id="viewer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Detalle del proyecto">
   <div class="viewer-bar">
     <span class="viewer-count" id="v-count"></span>
     <span class="viewer-btns">
-      <button type="button" id="v-prev" aria-label="Caso anterior">←</button>
-      <button type="button" id="v-next" aria-label="Caso siguiente">→</button>
+      <button type="button" id="v-prev" aria-label="Proyecto anterior">←</button>
+      <button type="button" id="v-next" aria-label="Proyecto siguiente">→</button>
       <button type="button" id="v-close" class="solid" aria-label="Cerrar">✕</button>
     </span>
   </div>
   <div class="viewer-body w" id="v-body"></div>
 </div>
+
+<!-- Círculo "ver" que sigue al cursor (solo con mouse y pantalla ancha) -->
+<div class="cursor" aria-hidden="true">ver</div>
 
 </body>
 </html>

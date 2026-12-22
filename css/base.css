@@ -1,0 +1,90 @@
+/* ==========================================================
+   BASE: variables, reseteo, tipografía y utilidades
+   ========================================================== */
+
+:root {
+  /* Paleta tomada de Cande Nails Concept */
+  --bg: #F7F5F2;
+  --surface: #fffafa;
+  --ink: #1E1E1E;
+  --mute: #7a5f63;
+  --acc: #963541;
+  --line: #E8CDCC;
+  --hl: #e9a6ae;      /* subrayado rosa */
+  --wine: #963541;
+  --cream: #F7F5F2;
+
+  --font-display: "DM Serif Display", Georgia, serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1d1416;
+    --surface: #2a1d20;
+    --ink: #f8e9e9;
+    --mute: #c9a9ac;
+    --acc: #f6a5ae;
+    --line: #4a3237;
+    --hl: #963541;
+  }
+}
+
+/* ---------- Reseteo ---------- */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.6 var(--font-body);
+  overflow-x: hidden;
+}
+a { color: var(--acc); }
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+
+/* ---------- Tipografía ---------- */
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -.01em;
+  line-height: 1;
+  margin: 0 0 12px;
+}
+h1 { font-size: clamp(48px, 9vw, 104px); }
+h2 { font-size: 34px; margin: 56px 0 24px; }
+h3 { font-size: 28px; }
+
+.eyebrow {
+  display: flex; align-items: center; gap: 12px;
+  margin: 0 0 18px;
+  font: 600 12px/1 var(--font-body);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+.eyebrow::before { content: ""; width: 28px; height: 1px; background: currentColor; }
+
+.lead { color: var(--mute); margin: 0 0 26px; max-width: 440px; }
+
+/* Subrayado rosa de una palabra */
+.mark {
+  background: linear-gradient(transparent 78%, var(--hl) 78%, var(--hl) 94%, transparent 94%);
+}
+
+/* ---------- Layout ---------- */
+.w { max-width: 1040px; margin: auto; padding: 0 22px; }
+
+/* ---------- Títulos que aparecen de borroso a nítido ---------- */
+.reveal-ready [data-reveal]:not(.revealed) { opacity: 0; }
+
+/* ---------- Menos movimiento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
