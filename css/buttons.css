@@ -5,7 +5,7 @@
 .links { margin: 20px 0 0; }
 
 .pills a {
-  display: inline-block;
+  display: inline-flex; align-items: center; gap: 9px;
   margin: 0 10px 8px 0;
   padding: 12px 22px;
   background: var(--wine);
@@ -13,9 +13,10 @@
   border-radius: 99px;
   font-weight: 700;
   text-decoration: none;
-  transition: transform .2s;
+  transition: transform .2s, background-color .25s, color .25s, border-color .25s;
 }
-.pills a:hover { transform: translateY(-2px); }
+.pills a .bi { font-size: 1.1em; line-height: 1; }
+.pills a:hover { transform: translateY(-2px); background: #C65C6A; }   /* destacado: bordó → coral */
 
 .pills a.ghost {
   background: transparent;
@@ -23,6 +24,7 @@
   border: 1px solid var(--line);
   padding: 11px 21px;
 }
+.pills a.ghost:hover { background: #f6d2d1; border-color: #c48f93; }   /* blancos: rosa claro */
 
 @media (prefers-reduced-motion: reduce) {
   .pills a { transition: none; }

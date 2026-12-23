@@ -13,13 +13,13 @@ let opener = null;    // elemento que abrió el visor, para devolverle el foco
 
 /* ---------- Mostrar / ocultar ---------- */
 
-function show(index, fromCard) {
+function show(index, fromEl) {
   const card = cards[index];
   body.innerHTML = cases[index].innerHTML;
 
   const visual = $('.case-visual', body);
   copyColors(card, visual);
-  placeCard(card, visual, fromCard);
+  placeCard(card, visual, fromEl);
 
   counter.textContent = `Proyecto ${index + 1} / ${cases.length}`;
   viewer.scrollTop = 0;
@@ -36,6 +36,7 @@ function hide() {
   viewer.classList.remove('open');
   viewer.setAttribute('aria-hidden', 'true');
   page.inert = false;
+  document.dispatchEvent(new Event('viewer-closed'));
   openIndex = -1;
   if (opener) { opener.focus({ preventScroll: true }); opener = null; }
 }
@@ -43,19 +44,20 @@ function hide() {
 /* ---------- Carta dentro del detalle ---------- */
 
 // Copia la cara de la carta dentro del recuadro. Si se abrió con un clic,
-// Flip la anima desde su posición en la página hasta el recuadro.
-function placeCard(card, visual, animate) {
+// Flip la anima desde el elemento clicado (carta o gajo) hasta el recuadro.
+function placeCard(card, visual, fromEl) {
   const face = $('.face', card).cloneNode(true);
   copyColors(card, face);
 
-  const canFlip = animate && hasFlip && motionOK();
+  const origin = fromEl ? (fromEl.classList.contains('card') ? $('.face', fromEl) : fromEl) : null;
+  const from = origin ? origin.getBoundingClientRect() : null;
+  const canFlip = from && from.width > 0 && hasFlip && motionOK();
   if (!canFlip) {
     face.removeAttribute('style');
     visual.appendChild(face);
     return;
   }
 
-  const from = $('.face', card).getBoundingClientRect();
   Object.assign(face.style, {
     position: 'fixed', left: `${from.left}px`, top: `${from.top}px`,
     width: `${from.width}px`, height: `${from.height}px`, margin: '0', zIndex: 60,
@@ -82,13 +84,13 @@ function open(index, fromCard) {
   const hash = '#' + cases[index].id;
   if (location.hash !== hash) history.pushState(null, '', hash);
   if (openIndex < 0) opener = fromCard || null;
-  show(index, openIndex < 0 && Boolean(fromCard));
+  show(index, openIndex < 0 ? fromCard : null);
 }
 
 function close() {
   if (openIndex < 0) return;
   hide();
-  history.replaceState(null, '', '#proyectos');
+  history.replaceState(null, '', '#inicio');
 }
 
 function step(delta) {
@@ -104,6 +106,7 @@ function route() {
 
 export function initViewer() {
   closeBtn.addEventListener('click', close);
+  $('#v-back').addEventListener('click', close);
   $('#v-prev').addEventListener('click', () => step(-1));
   $('#v-next').addEventListener('click', () => step(1));
 

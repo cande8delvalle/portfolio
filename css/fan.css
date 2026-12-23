@@ -1,0 +1,89 @@
+/* ==========================================================
+   ABANICO DE PROYECTOS (SVG dibujado por js/fan.js)
+   - Escritorio (.fan-wide): la portada ocupa toda la pantalla y el abanico
+     va grande, con la ficha al costado.
+   - Celular / poco movimiento: abanico abierto como adorno, sin ficha, y
+     la lista de proyectos debajo.
+   ========================================================== */
+
+.fan-box { display: none; }
+.fan-ready .fan-box { display: block; position: relative; }
+
+.fan-svg { display: block; width: 100%; max-width: 560px; max-height: 340px; margin: 0 auto; overflow: visible; }
+
+/* ---------- Gajos ---------- */
+.gajo { pointer-events: none; outline: none; }
+.blade { stroke: rgba(80, 30, 40, .35); stroke-width: 1; }
+.rod { fill: none; stroke: #c9a04a; stroke-width: 5; stroke-linecap: round; }
+.gajo-title { font: 400 23px var(--font-display); letter-spacing: -.01em; pointer-events: none; }
+.gajo-num { font: 700 13px var(--font-body); letter-spacing: .12em; opacity: .8; pointer-events: none; }
+
+.is-live .gajo { pointer-events: all; cursor: pointer; }
+.is-live .gajo:focus-visible .blade { stroke: var(--ink); stroke-width: 4; }
+
+/* ---------- Borla y remache ---------- */
+.cord { fill: none; stroke: #c9a04a; stroke-width: 3; stroke-linecap: round; }
+.tassel-head { fill: #963541; stroke: #c9a04a; stroke-width: 2; }
+.tassel-band { fill: #c9a04a; }
+.strand { fill: none; stroke: #963541; stroke-width: 3.5; stroke-linecap: round; }
+.rivet { fill: #c9a04a; stroke: #8e6a1c; stroke-width: 2; }
+.rivet-dot { fill: #8e6a1c; }
+
+/* ---------- Ficha lateral ---------- */
+.fan-tip { display: none; }
+
+/* ---------- Escritorio ---------- */
+.fan-wide .hero {
+  display: flex; flex-direction: column;
+  height: 100vh; min-height: 640px;
+  padding: 84px 0 12px;
+}
+.fan-wide .hero-text { flex: none; }
+.fan-wide .hero-text h1 { margin-bottom: 8px; font-size: clamp(38px, 4.4vw, 60px); }
+.fan-wide .hero-text .eyebrow { margin-bottom: 10px; }
+.fan-wide .intro { font-size: 17px; }
+.fan-wide .hero-text .pills { margin: 12px 0 0; }
+
+.fan-wide .fan-box {
+  flex: 1; min-height: 0;
+  display: flex; align-items: center; justify-content: center;   /* abanico solo: centrado; con ficha: los dos centrados */
+  width: min(1300px, 94vw);
+  margin-left: calc(50% - min(650px, 47vw));
+}
+.fan-wide .fan-svg {
+  flex: none; max-width: none; max-height: none;
+  height: 100%; width: auto; aspect-ratio: 900 / 580;
+}
+
+/* Ficha: entra por el costado (el ancho lo anima el JS) */
+.fan-wide .fan-tip { display: block; position: absolute; left: 50%; top: 42%; width: 360px; z-index: 3; }
+.tip-card {
+  position: relative;
+  width: 360px; box-sizing: border-box;
+  padding: 26px 28px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: 0 14px 30px rgba(37, 28, 34, .1);
+  visibility: hidden;
+}
+.tip-card h3 { margin: 0 34px 10px 0; font-size: 32px; }
+.tip-lead { margin: 0 0 14px; color: var(--mute); font-size: 16px; }
+.tip-card .tags { margin: 0 0 20px; }
+
+.tip-close {
+  position: absolute; top: 14px; right: 14px;
+  width: 32px; height: 32px; padding: 0;
+  border: 1px solid var(--line); border-radius: 50%;
+  background: var(--surface); color: var(--ink); font-size: 14px; cursor: pointer;
+}
+.tip-open {
+  padding: 12px 20px; border: 0; border-radius: 99px;
+  background: var(--wine); color: var(--cream);
+  font: 700 15px var(--font-body); cursor: pointer;
+}
+.tip-close:focus-visible, .tip-open:focus-visible { outline: 3px solid var(--acc); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gajo, .gajo-pop { transition: none; }
+}

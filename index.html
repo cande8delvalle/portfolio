@@ -11,11 +11,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap">
 
+  <!-- Iconos: Bootstrap Icons (si no cargan, los botones se ven igual, solo con texto) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
   <!-- Estilos, en orden: base → componentes → secciones -->
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/buttons.css">
   <link rel="stylesheet" href="css/nav.css">
-  <link rel="stylesheet" href="css/stage.css">
+  <link rel="stylesheet" href="css/projects.css">
+  <link rel="stylesheet" href="css/fan.css">
   <link rel="stylesheet" href="css/stack.css">
   <link rel="stylesheet" href="css/viewer.css">
   <link rel="stylesheet" href="css/about.css">
@@ -39,7 +43,7 @@
 <!-- ============ NAVEGACIÓN ============ -->
 <nav>
   <span class="pill">
-    <a href="#proyectos">Proyectos</a>
+    <a href="#inicio">Proyectos</a>
     <a href="#stack">Stack</a>
     <a href="#sobre">Sobre mí</a>
   </span>
@@ -48,67 +52,65 @@
 <div class="page w">
   <main>
 
-    <!-- ============ PORTADA + PROYECTOS (escena con las 5 cartas) ============ -->
-    <section class="stage" id="inicio">
+    <!-- ============ PORTADA ============ -->
+    <section class="hero" id="inicio">
 
       <div class="hero-text">
         <p class="eyebrow">Desarrollo de software · Resistencia, Chaco</p>
         <h1 data-reveal>Candela <span class="mark">Delvalle</span></h1>
         <p class="intro">Estudiante de Desarrollo de Software en Resistencia, Chaco. Trabajo con bases de datos SQL Server y desarrollo web.</p>
         <p class="links pills">
-          <a href="#proyectos">Ver proyectos ↓</a>
-          <a class="ghost" href="https://github.com/cande8delvalle" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="ghost" href="https://github.com/cande8delvalle" target="_blank" rel="noopener"><i class="bi bi-github" aria-hidden="true"></i>GitHub</a>
         </p>
       </div>
 
-      <div class="stage-info" id="proyectos">
-        <p class="eyebrow">Proyectos</p>
-        <h2>Proyectos</h2>
-        <p class="lead">Trabajo, proyectos propios y académicos. Pasá el mouse por una carta y hacé clic para ver el detalle.</p>
-        <div class="now" aria-live="polite">
-          <h3 id="now-title"></h3>
-          <p class="stack-line" id="now-stack"></p>
-        </div>
-        <div class="dots" aria-hidden="true"></div>
-      </div>
+      <!-- El JS dibuja acá el abanico (SVG). Sin JS o sin GSAP se ve solo la lista de proyectos. -->
+      <div class="fan-box" id="fan-box"></div>
+    </section>
+
+    <!-- ============ PROYECTOS: lista de cartas (celular, poco movimiento o sin GSAP) ============ -->
+    <section class="projects" id="proyectos">
+      <p class="eyebrow">Proyectos</p>
+      <h2>Proyectos</h2>
+      <p class="lead">Trabajo, proyectos propios y académicos. Hacé clic en un proyecto para ver el detalle.</p>
 
       <div class="stage-cards">
-        <button type="button" class="card" style="--c-bg:#f6d2d1;--c-fg:#1E1E1E;--z:1" aria-label="Ver detalle: Web de Cuchermercados">
+        <button type="button" class="card" style="--c-bg:#963541;--c-fg:#F7F5F2;--z:1" aria-label="Ver detalle: Web de Cuchermercados">
           <span class="face">
             <span class="card-title">Web de Cuchermercados</span>
             <img src="img/web.jpg" alt="Portada del sitio de Cuchermercados" width="1280" height="800">
             <span class="card-foot">Cuchermercados · Web</span>
           </span>
         </button>
-        <button type="button" class="card" style="--c-bg:#c48f93;--c-fg:#1E1E1E;--z:2" aria-label="Ver detalle: Landing de la app Cucher">
+        <button type="button" class="card" style="--c-bg:#a8404d;--c-fg:#F7F5F2;--z:2" aria-label="Ver detalle: Landing de la app Cucher">
           <span class="face">
             <span class="card-title">Landing app Cucher</span>
             <img src="img/landing.jpg" alt="Portada de la landing de la app Cucher" width="1280" height="800">
             <span class="card-foot">Cucher · Landing</span>
           </span>
         </button>
-        <button type="button" class="card" style="--c-bg:#963541;--c-fg:#F7F5F2;--z:3" aria-label="Ver detalle: Sistema de Recursos Humanos">
+        <button type="button" class="card" style="--c-bg:#C65C6A;--c-fg:#F7F5F2;--z:3" aria-label="Ver detalle: Sistema de Recursos Humanos">
           <span class="face">
             <span class="card-title">Sistema de RR. HH.</span>
             <img src="img/hrms.jpg" alt="Pantalla de ingreso del sistema de Recursos Humanos" width="1280" height="800">
             <span class="card-foot">Sistema interno</span>
           </span>
         </button>
-        <button type="button" class="card" style="--c-bg:#F7F5F2;--c-fg:#963541;--z:4" aria-label="Ver detalle: Cande Nails Concept">
+        <button type="button" class="card" style="--c-bg:#c48f93;--c-fg:#1E1E1E;--z:4" aria-label="Ver detalle: Cande Nails Concept">
           <span class="face">
             <span class="card-title">Cande Nails Concept</span>
             <img src="img/nails.jpg" alt="Portada de Cande Nails Concept" width="1280" height="800">
             <span class="card-foot">Proyecto propio</span>
           </span>
         </button>
-        <button type="button" class="card" style="--c-bg:#C65C6A;--c-fg:#F7F5F2;--z:5" aria-label="Ver detalle: Préstamo de computadoras">
+        <button type="button" class="card" style="--c-bg:#e3b2b3;--c-fg:#1E1E1E;--z:5" aria-label="Ver detalle: Préstamo de computadoras">
           <span class="face">
             <span class="card-title">Préstamo de computadoras</span>
             <img src="img/app.jpg" alt="Diseño de las pantallas de ingreso, inicio y registro de alumno" width="1280" height="800">
             <span class="card-foot">IEN · App Android</span>
           </span>
         </button>
-        <button type="button" class="card" style="--c-bg:#E8CDCC;--c-fg:#1E1E1E;--z:6" aria-label="Ver detalle: DonAppetit">
+        <button type="button" class="card" style="--c-bg:#f6d2d1;--c-fg:#1E1E1E;--z:6" aria-label="Ver detalle: DonAppetit">
           <span class="face">
             <span class="card-title">DonAppetit</span>
             <img src="img/donapetit.svg" alt="Logo de DonAppetit: una mano sosteniendo una hamburguesa" width="1280" height="800">
@@ -256,7 +258,6 @@
           <div>
             <h2>DonAppetit</h2>
             <p class="case-lead">Plataforma que conecta supermercados y comedores para reducir el desperdicio de alimentos.</p>
-            <p class="case-role"><strong>Mi rol:</strong> administradora de base de datos y analista.</p>
             <ul class="tags"><li>MySQL</li><li>MVC</li><li>Análisis</li><li>Documentación</li></ul>
           </div>
           <div class="case-visual"></div>
@@ -296,8 +297,9 @@
     </div>
 
     <p class="links pills">
-      <a href="https://github.com/cande8delvalle" target="_blank" rel="noopener">GitHub ↗</a>
-      <a class="ghost" href="https://www.linkedin.com/in/candela-delvalle" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="ghost" href="https://github.com/cande8delvalle" target="_blank" rel="noopener"><i class="bi bi-github" aria-hidden="true"></i>GitHub</a>
+      <a class="ghost" href="https://www.linkedin.com/in/candela-delvalle" target="_blank" rel="noopener"><i class="bi bi-linkedin" aria-hidden="true"></i>LinkedIn</a>
+      <a href="docs/Candela-Delvalle-CV.pdf" download="Candela-Delvalle-CV.pdf"><i class="bi bi-download" aria-hidden="true"></i>Descargar CV</a>
     </p>
   </footer>
 </div>
@@ -305,6 +307,7 @@
 <!-- ============ VISTA DE CASO A PANTALLA COMPLETA ============ -->
 <div class="viewer" id="viewer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Detalle del proyecto">
   <div class="viewer-bar">
+    <button type="button" id="v-back" class="viewer-back">← Volver</button>
     <span class="viewer-count" id="v-count"></span>
     <span class="viewer-btns">
       <button type="button" id="v-prev" aria-label="Proyecto anterior">←</button>

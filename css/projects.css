@@ -1,0 +1,64 @@
+/* ==========================================================
+   PORTADA + LISTA DE PROYECTOS
+   - La portada lleva el título y (con GSAP) el abanico: ver fan.css.
+   - La lista de cartas es lo que se ve en celular, con poco movimiento
+     o si GSAP no carga. En escritorio con abanico se oculta.
+   ========================================================== */
+
+/* ---------- Portada ---------- */
+.hero { padding: 100px 0 12px; }
+
+.hero-text { text-align: center; }
+.hero-text .eyebrow { justify-content: center; }
+.hero-text h1 { margin-bottom: 14px; }
+.intro { max-width: 600px; margin: 0 auto; color: var(--mute); font-size: 19px; }
+.hero-text .pills a { margin: 0 5px 8px; }
+
+/* ---------- Lista de proyectos ---------- */
+.projects { padding: 40px 0 24px; scroll-margin-top: 80px; }
+.projects h2 { margin: 0 0 18px; font-size: clamp(34px, 5vw, 56px); }
+.fan-wide .projects { display: none; }
+
+.stage-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  align-items: stretch;
+  gap: 20px;
+}
+
+/* ---------- Carta ---------- */
+.card {
+  position: relative;
+  padding: 0; border: 0; background: none;
+  font: inherit; text-align: left;
+  cursor: pointer;
+}
+.card:hover { z-index: 2; }
+.card:focus-visible { outline: none; }
+
+.face {
+  display: flex; flex-direction: column; gap: 10px;
+  height: 100%; padding: 16px;
+  background: var(--c-bg); color: var(--c-fg);
+  border: 1px solid rgba(0, 0, 0, .12);
+  border-radius: 22px;
+  box-shadow: -8px 10px 22px rgba(37, 28, 34, .2);
+  transition: transform .45s cubic-bezier(.2, .8, .2, 1), box-shadow .45s;
+}
+.card:hover .face,
+.card:focus-visible .face { transform: translateY(-10px); box-shadow: 0 24px 40px rgba(37, 28, 34, .3); }
+.card:focus-visible .face { outline: 3px solid var(--acc); outline-offset: 3px; }
+
+.card-title { min-height: 2em; font: 400 25px/1 var(--font-display); letter-spacing: -.01em; }
+.face img { flex: none; width: 100%; height: auto; object-fit: contain; border: 0; border-radius: 12px; }
+.card-foot { font: 600 10px/1 var(--font-body); letter-spacing: .1em; text-transform: uppercase; opacity: .75; }
+
+/* ---------- Celular ---------- */
+@media (max-width: 700px) {
+  .hero { padding-top: 96px; }
+  .stage-cards { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .face { transition: none; }
+}

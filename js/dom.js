@@ -4,9 +4,8 @@ export const $ = (selector, root = document) => root.querySelector(selector);
 export const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
 export const page = $('.page');
-export const stage = $('.stage');
-export const cards = $$('.card');   // las 5 cartas, en el orden de los casos
-export const cases = $$('.case');   // un caso por carta
+export const cards = $$('.card');   // la lista de proyectos, en el orden de los casos
+export const cases = $$('.case');   // un caso por proyecto
 
 // GSAP llega desde un CDN: si no cargó, el sitio funciona igual sin animaciones.
 export const hasGsap = typeof window.gsap !== 'undefined';
