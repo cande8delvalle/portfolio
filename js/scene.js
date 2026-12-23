@@ -5,7 +5,7 @@
 import { $, stage, cards, hasScrollTrigger, prefersReducedMotion } from './dom.js';
 
 const DESKTOP = '(min-width: 900px) and (min-height: 680px) and (prefers-reduced-motion: no-preference)';
-const STAIR_ROTATIONS = [-3, 2, -2, 3, -2];
+const STAIR_ROTATIONS = [-3, 2, -2, 3, -2, 2];
 
 let sceneTrigger = null;   // ScrollTrigger activo (null si no hay escena animada)
 
@@ -34,17 +34,19 @@ function buildScene() {
   const width = () => stage.clientWidth;
   const height = () => stage.clientHeight;
 
-  // Posiciones de las cartas (relativas al centro horizontal de la escena)
+  // Posiciones de las cartas (relativas al centro horizontal de la escena).
+  // "mid" es el centro del grupo, así sirve para cualquier cantidad de cartas.
+  const mid = (cards.length - 1) / 2;
   const fan = (i) => ({
-    x: (i - 2) * Math.min(150, width() * 0.14),
-    y: height() * 0.7 + Math.abs(i - 2) * 14,
-    rotation: (i - 2) * 7,
+    x: (i - mid) * Math.min(140, width() * 0.13),
+    y: height() * 0.7 + Math.abs(i - mid) * 14,
+    rotation: (i - mid) * 6,
   });
-  const pile = (i) => ({ x: (i - 2) * 3, y: height() * 0.62 - i * 2, rotation: (i - 2) * 1.2 });
+  const pile = (i) => ({ x: (i - mid) * 3, y: height() * 0.62 - i * 2, rotation: (i - mid) * 1.2 });
   const stairs = (i) => ({
-    x: width() * 0.26 + (i - 2) * Math.min(66, width() * 0.066),
-    y: height() * 0.5 + (i - 2) * 34,
-    rotation: STAIR_ROTATIONS[i],
+    x: width() * 0.26 + (i - mid) * Math.min(58, width() * 0.058),
+    y: height() * 0.5 + (i - mid) * 34,
+    rotation: STAIR_ROTATIONS[i % STAIR_ROTATIONS.length],
   });
   const at = (pose, prop) => (i) => pose(i)[prop];
   const poseVars = (pose) => ({ x: at(pose, 'x'), y: at(pose, 'y'), rotation: at(pose, 'rotation') });

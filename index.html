@@ -108,6 +108,13 @@
             <span class="card-foot">IEN · App Android</span>
           </span>
         </button>
+        <button type="button" class="card" style="--c-bg:#E8CDCC;--c-fg:#1E1E1E;--z:6" aria-label="Ver detalle: DonAppetit">
+          <span class="face">
+            <span class="card-title">DonAppetit</span>
+            <img src="img/donapetit.svg" alt="Logo de DonAppetit: una mano sosteniendo una hamburguesa" width="1280" height="800">
+            <span class="card-foot">Proyecto en equipo</span>
+          </span>
+        </button>
       </div>
     </section>
 
@@ -143,6 +150,8 @@
         <li class="chip" style="--x:9%;--y:10%;--r:-4deg">Trello</li>
         <li class="chip c3" style="--x:93%;--y:6%;--r:4deg">Scrum</li>
         <li class="chip" style="--x:18%;--y:47%;--r:-3deg">Kanban</li>
+        <li class="chip c2" style="--x:38%;--y:99%;--r:-2deg">Modelo Vista Controlador</li>
+        <li class="chip" style="--x:80%;--y:99%;--r:-3deg">MySQL</li>
       </ul>
     </section>
 
@@ -239,6 +248,25 @@
           <li>Migración de base local a la nube</li>
         </ol>
         <p class="links pills"><a href="https://www.figma.com/design/3e8YdVCpVFpPsY8wo7i0l9/APP-ANDROID?node-id=0-1" target="_blank" rel="noopener">Diseño en Figma ↗</a></p>
+      </article>
+
+      <article class="case" id="caso-donappetit" data-title="DonAppetit" data-stack="MySQL / Modelo Vista Controlador / Análisis y documentación">
+        <p class="eyebrow">Proyecto en equipo</p>
+        <div class="case-head">
+          <div>
+            <h2>DonAppetit</h2>
+            <p class="case-lead">Plataforma que conecta supermercados y comedores para reducir el desperdicio de alimentos.</p>
+            <p class="case-role"><strong>Mi rol:</strong> administradora de base de datos y analista.</p>
+            <ul class="tags"><li>MySQL</li><li>Modelo Vista Controlador</li><li>Análisis</li><li>Documentación</li></ul>
+          </div>
+          <div class="case-visual"></div>
+        </div>
+        <ol class="points">
+          <li>Base de datos relacional en MySQL con 18 tablas y claves foráneas: usuarios, productos, stock, donaciones, retiros, direcciones y notificaciones</li>
+          <li>Esquema SQL documentado, con un comentario en cada columna</li>
+          <li>Script de actualización que se puede ejecutar más de una vez para cambiar la estructura sin perder datos, y datos de ejemplo para probar el sistema</li>
+          <li>Documento de alcance: cuentas, donaciones, mapa y avisos</li>
+        </ol>
       </article>
 
     </section>
