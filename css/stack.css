@@ -4,7 +4,7 @@
 
 .stack-board {
   position: relative;
-  min-height: 820px;
+  min-height: 640px;
   scroll-margin-top: 8px;
   border-top: 1px solid var(--line);
 }
