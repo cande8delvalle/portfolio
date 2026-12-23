@@ -56,25 +56,32 @@ function buildScene() {
     scrollTrigger: {
       trigger: stage,
       start: 'top top',
-      end: () => '+=' + Math.round(window.innerHeight * 2.8),
+      end: () => '+=' + Math.round(window.innerHeight * 1.9),
       pin: true,
-      scrub: 0.7,
+      scrub: 0.4,
+      // Al llegar al tope o al final se fuerza el estado exacto, sin esperar al suavizado
+      onLeaveBack: () => timeline.progress(0),
+      onLeave: () => timeline.progress(1),
       anticipatePin: 1,
       invalidateOnRefresh: true,
     },
   });
 
+  // Las fases se solapan para que siempre haya algo en movimiento a la vista.
+  // (Sin filtros de desenfoque sobre bloques grandes: pueden dejar la pantalla sin pintar.)
   timeline
-    // 1) el abanico se junta en un mazo
-    .fromTo(cards, poseVars(fan), { ...poseVars(pile), duration: 1, ease: 'power2.inOut' }, 0)
-    // 2) el título se va
-    .to(heroText, { autoAlpha: 0, y: -80, filter: 'blur(12px)', duration: 0.8 }, 0.7)
-    // 3) el mazo baja y se abre en escalera a la derecha
-    .fromTo(cards, poseVars(pile), { ...poseVars(stairs), duration: 1.4, ease: 'power2.inOut', immediateRender: false }, 1.1)
-    // 4) aparece el panel de proyectos a la izquierda
+    // 1) el abanico se junta en un mazo y el título se va
+    .fromTo(cards, poseVars(fan), { ...poseVars(pile), duration: 0.8, ease: 'power2.inOut' }, 0)
+    .to(heroText, { autoAlpha: 0, y: -60, duration: 0.6 }, 0.2)
+    // 2) el mazo baja y se abre en escalera a la derecha
+    .fromTo(cards, poseVars(pile), { ...poseVars(stairs), duration: 1.2, ease: 'power2.inOut', immediateRender: false }, 0.8)
+    // 3) aparece el panel de proyectos a la izquierda (el título entra de borroso a nítido)
     .fromTo(info,
-      { autoAlpha: 0, x: -40, filter: 'blur(12px)' },
-      { autoAlpha: 1, x: 0, filter: 'blur(0px)', duration: 0.9, immediateRender: false }, 1.8);
+      { autoAlpha: 0, x: -40 },
+      { autoAlpha: 1, x: 0, duration: 0.8, immediateRender: false }, 1.3)
+    .fromTo($('h2', info),
+      { filter: 'blur(12px)' },
+      { filter: 'blur(0px)', duration: 0.8, immediateRender: false }, 1.3);
 
   sceneTrigger = timeline.scrollTrigger;
 

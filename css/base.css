@@ -38,7 +38,7 @@ body {
   background: var(--bg);
   color: var(--ink);
   font: 17px/1.6 var(--font-body);
-  overflow-x: hidden;
+  overflow-x: clip;   /* hidden rompe el bloqueo de pantalla de ScrollTrigger */
 }
 a { color: var(--acc); }
 img {
