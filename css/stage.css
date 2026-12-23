@@ -78,8 +78,8 @@
 .is-anim .stage-info .now { display: block; }
 .is-anim .stage-info .dots { display: flex; }
 
-.is-anim .stage-cards { position: absolute; inset: 0; display: block; }
-.is-anim .card { position: absolute; left: 50%; top: 0; width: 230px; }
+.is-anim .stage-cards { position: absolute; inset: 0; display: block; pointer-events: none; }  /* no tapa los botones de la portada */
+.is-anim .card { position: absolute; left: 50%; top: 0; width: 230px; pointer-events: auto; }
 
 
 /* ---------- Celular ---------- */
