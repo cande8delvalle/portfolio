@@ -34,6 +34,9 @@
 }
 .chip:hover { transform: translate(-50%, -50%) rotate(0) scale(1.08); }
 
+/* Con la escena animada, el stack sube para quedar pegado a la escalera */
+.scene-on .stack-board { margin-top: -14vh; }
+
 /* Variantes de color */
 .chip.c1 { background: #f6d2d1; color: #1E1E1E; border-color: transparent; }
 .chip.c2 { background: #963541; color: #F7F5F2; border-color: transparent; }

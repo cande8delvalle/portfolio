@@ -27,6 +27,7 @@ function goToProjects(behavior) {
 
 function buildScene() {
   stage.classList.add('is-anim');
+  document.documentElement.classList.add('scene-on');
 
   const heroText = $('.hero-text', stage);
   const info = $('.stage-info', stage);
@@ -93,6 +94,7 @@ function buildScene() {
   // Al salir del modo escritorio se deshace todo
   return () => {
     stage.classList.remove('is-anim');
+    document.documentElement.classList.remove('scene-on');
     sceneTrigger = null;
   };
 }
